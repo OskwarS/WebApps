@@ -1,0 +1,32 @@
+1. Dla którego z gniazd czas jest krótszy?
+Czas przesyłu jest znacznie krótszy dla gniazda UDP.
+
+2. Z czego wynika krótszy czas?
+Krótszy czas protokołu UDP wynika z jego bezpołączeniowego charakteru. W przeciwieństwie do TCP, UDP nie traci czasu na:
+
+Nawiązywanie połączenia (tzw. Three-way handshake).
+
+Wysyłanie i oczekiwanie na potwierdzenia odbioru każdego pakietu (ACK).
+
+Mechanizmy kontroli przepływu i unikania przeciążeń w sieci.
+
+Retransmisję zgubionych pakietów.
+Dodatkowo nagłówek UDP jest znacznie mniejszy (8 bajtów) niż nagłówek TCP (minimum 20 bajtów), co zmniejsza całkowitą ilość przesyłanych danych.
+
+3. Jakie są zalety / wady obu rozwiązań?
+
+TCP (Transmission Control Protocol)
+
+Zalety: Gwarantuje dostarczenie danych (bezstratność), zachowuje poprawną kolejność pakietów, automatycznie eliminuje duplikaty oraz dba o
+integralność przesyłanych informacji.
+
+Wady: Jest wolniejszy ze względu na duży narzut komunikacyjny. W przypadku zgubienia pakietu transmisja zostaje wstrzymana do momentu jego retransmisji,
+ co dyskwalifikuje go w zastosowaniach czułych na opóźnienia (np. gry online, rozmowy wideo).
+
+UDP (User Datagram Protocol)
+
+Zalety: Bardzo szybki, generuje minimalne opóźnienia, pozwala na rozgłaszanie wiadomości (broadcast/multicast). Świetnie nadaje się do streamingu audio/wideo,
+gier wieloosobowych i zapytań DNS.
+
+Wady: Brak gwarancji dostarczenia danych (pakiety mogą zostać zgubione). Pakiety mogą dotrzeć do odbiorcy w innej kolejności, niż zostały wysłane, lub
+mogą zostać zduplikowane. Wszelkie mechanizmy kontroli błędów muszą zostać zaimplementowane samodzielnie przez programistę na poziomie aplikacji.
